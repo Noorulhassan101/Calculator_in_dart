@@ -1,31 +1,34 @@
 import 'dart:io';
-
 void main() {
-  stdout.write('Enter temperature: ');
-  var input = stdin.readLineSync();
-
-  stdout.write('Convert to (F)ahrenheit or (C)elsius? ');
-  var choice = stdin.readLineSync()?.toLowerCase();
-
-  var temperature = double.tryParse(input ?? '');
-  if (temperature == null) {
-    print('Invalid temperature input');
-    return;
-  }
-
+  print("Enter the first number");
+  double Num1=double.parse(stdin.readLineSync()!);
+  print("Enter the second number");
+  double Num2=double.parse(stdin.readLineSync()!);
+  print("Enter the operator");
+  String operator=stdin.readLineSync()!;
   double result;
-  String unit;
-
-  if (choice == 'f') {
-    result = temperature * 9 / 5 + 32;
-    unit = 'F';
-  } else if (choice == 'c') {
-    result = (temperature - 32) * 5 / 9;
-    unit = 'C';
-  } else {
-    print('Invalid choice');
-    return;
+  switch(operator){
+    case '+':
+      result=Num1+Num2;
+      print("The result is $result");
+      break;
+    case '-':
+      result=Num1-Num2;
+      print("The result is $result");
+      break;
+    case '*':
+      result=Num1*Num2;
+      print("The result is $result");
+      break;
+    case '/':
+      if(Num2!=0){
+        result=Num1/Num2;
+        print("The result is $result");
+      }else{
+        print("Error: Division by zero is not allowed.");
+      }
+      break;
+    default:
+      print("Invalid operator. Please use +, -, *, or /.");
   }
-
-  print('$temperature° ${unit == 'F' ? 'C' : 'F'} is $result° $unit');
 }
